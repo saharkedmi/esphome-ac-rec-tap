@@ -1,0 +1,48 @@
+# Home Assistant examples for the climate entity created by esphome/ac-controller.yaml.
+# Entity id below assumes the device name "living-room-ac" and climate name "AC".
+
+# --- Dashboard: thermostat card with mode and fan buttons -----------------------------------
+# (paste into a dashboard in YAML mode)
+type: thermostat
+entity: climate.living_room_ac_ac
+features:
+  - type: climate-hvac-modes
+    hvac_modes: [off, heat, cool, fan_only, dry]
+  - type: climate-fan-modes
+    style: icons
+    fan_modes: [auto, low, medium, high]
+
+---
+# --- Automation: warm the room before bedtime, only if someone is home -----------------------
+alias: "AC: pre-heat bedroom"
+triggers:
+  - trigger: time
+    at: "19:30:00"
+conditions:
+  - condition: numeric_state
+    entity_id: zone.home # state = number of people home
+    above: 0
+  - condition: numeric_state
+    entity_id: sensor.living_room_temperature
+    below: 20
+actions:
+  - action: climate.set_hvac_mode
+    target: { entity_id: climate.living_room_ac_ac }
+    data: { hvac_mode: heat }
+  - action: climate.set_temperature
+    target: { entity_id: climate.living_room_ac_ac }
+    data: { temperature: 23 }
+mode: single
+
+---
+# --- Automation: turn the AC off when everyone leaves ---------------------------------------
+alias: "AC: off when the house is empty"
+triggers:
+  - trigger: numeric_state
+    entity_id: zone.home
+    below: 1
+    for: "00:15:00"
+actions:
+  - action: climate.turn_off
+    target: { entity_id: climate.living_room_ac_ac }
+mode: single

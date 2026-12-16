@@ -1,0 +1,112 @@
+# Step 2: full two-way climate entity.
+#
+# - Home Assistant -> AC: complete 104-bit frames are injected on REC through the 2N7000.
+# - Remote -> Home Assistant: frames from the original remote are decoded on GPIO4,
+#   so the HA entity follows whatever is done with the physical remote.
+#
+# Wiring and the reasons behind every part: docs/hardware.md
+
+substitutions:
+  name: living-room-ac
+  friendly_name: Living room AC
+  # Any HA temperature sensor in the room. The AC's own return-air sensor is not reachable
+  # over REC (the line is one-way: remote -> unit).
+  room_sensor: sensor.living_room_temperature
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: arduino
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [electra_ac]
+  # or straight from GitHub:
+  # - source:
+  #     type: git
+  #     url: https://github.com/saharkedmi/esphome-ac-rec-tap
+  #     ref: main
+  #     path: esphome/components
+  #   components: [electra_ac]
+
+logger:
+  level: DEBUG
+  hardware_uart: USB_SERIAL_JTAG
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # The indoor unit is a metal-and-plastic box near the ceiling: signal inside is usually poor.
+  # power_save_mode none keeps the radio awake (much fewer drops); raise output_power only
+  # after the 5V feed is fixed (docs/hardware.md, "Power").
+  power_save_mode: none
+  output_power: 17dB
+  ap:
+    ssid: "${name}-setup"
+    password: !secret fallback_ap_password
+
+captive_portal:
+
+remote_receiver:
+  id: ac_rx
+  pin:
+    number: GPIO4
+    inverted: true
+    mode:
+      input: true
+      pullup: true
+  idle: 25ms
+  tolerance: 25%
+  filter: 50us
+  rmt_symbols: 96
+  receive_symbols: 1024
+
+remote_transmitter:
+  id: ac_tx
+  pin:
+    number: GPIO5
+    inverted: false # HIGH = MOSFET on = REC pulled LOW = a "mark"
+  # CRITICAL: we inject after the IR receiver, where the signal is already demodulated.
+  # A 38 kHz carrier here would be seen by the display MCU as garbage.
+  carrier_duty_percent: 100%
+
+sensor:
+  - platform: homeassistant
+    id: room_temp
+    entity_id: ${room_sensor}
+    internal: true
+  - platform: wifi_signal
+    name: "WiFi signal"
+    update_interval: 120s
+  - platform: uptime
+    name: "Uptime"
+    update_interval: 300s
+
+climate:
+  - platform: electra_ac
+    name: "AC"
+    id: ac
+    receiver_id: ac_rx # physical remote presses update HA
+    transmitter_id: ac_tx
+    sensor: room_temp
+
+button:
+  - platform: restart
+    name: "Restart"
+
+status_led:
+  pin:
+    number: GPIO8 # blue LED on most ESP32-C3 SuperMini boards
+    inverted: true

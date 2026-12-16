@@ -3,3 +3,10 @@ secrets.yaml
 .esphome/
 __pycache__/
 *.log
+# KiCad
+*-backups/
+fp-info-cache
+*.lck
+*.kicad_prl
+hardware/kicad/pads.json
+hardware/kicad/_bare.kicad_pcb

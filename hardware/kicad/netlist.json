@@ -1,0 +1,211 @@
+{
+ "J1": {
+  "fp": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+  "value": "AC CN1 tap",
+  "nets": {
+   "1": "+5V_IN",
+   "2": "REC",
+   "3": "GND"
+  },
+  "uuid": "9d984bb4-ca6b-50d4-9c9e-0e0e119f6da3",
+  "fields": {
+   "MPN": "JST B3B-XH-A",
+   "Note": "1=+5V 2=REC 3=GND"
+  }
+ },
+ "C2": {
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "value": "10u",
+  "nets": {
+   "1": "+5V_IN",
+   "2": "GND"
+  },
+  "uuid": "b04b2c78-07d0-5b82-8a15-982e726b4f1e",
+  "fields": {
+   "MPN": "X5R 10V 0805"
+  }
+ },
+ "C5": {
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "value": "100n",
+  "nets": {
+   "1": "+5V_IN",
+   "2": "GND"
+  },
+  "uuid": "91cd4309-cc12-542e-8a6a-f5a1d812f6cd",
+  "fields": {
+   "MPN": "X7R 16V 0603"
+  }
+ },
+ "U3": {
+  "fp": "Package_TO_SOT_SMD:SOT-23",
+  "value": "LM809M3-4.38",
+  "nets": {
+   "1": "GND",
+   "2": "PWR_EN",
+   "3": "+5V_IN"
+  },
+  "uuid": "3156e3e8-ecbd-5b2e-abde-1cbd9ea20d8a",
+  "fields": {
+   "MPN": "LM809M3X-4.38/NOPB (alt: MAX809MEUR)",
+   "Note": "push-pull active-low RESET, 4.38 V, 240 ms"
+  }
+ },
+ "U2": {
+  "fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "value": "TPS22918DBV",
+  "nets": {
+   "1": "+5V_IN",
+   "2": "GND",
+   "3": "PWR_EN",
+   "4": "CT",
+   "6": "+5V_SW"
+  },
+  "uuid": "25337e5c-586c-57c2-a460-7db6ceb0cc59",
+  "fields": {
+   "MPN": "TPS22918DBVR"
+  }
+ },
+ "C4": {
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "value": "2n2",
+  "nets": {
+   "1": "CT",
+   "2": "GND"
+  },
+  "uuid": "b7a0b200-c83f-5092-bc14-6607b782a988",
+  "fields": {
+   "MPN": "X7R 25V 0603",
+   "Note": "CT: ~5.4 ms rise at 5 V (TI table 2)"
+  }
+ },
+ "C1": {
+  "fp": "Capacitor_SMD:CP_Elec_6.3x5.4",
+  "value": "100u",
+  "nets": {
+   "1": "+5V_SW",
+   "2": "GND"
+  },
+  "uuid": "6655e8a1-405b-5c44-83d2-ac7ea643af17",
+  "fields": {
+   "MPN": "100uF 10V 6.3x5.4 SMD electrolytic",
+   "Note": "Wi-Fi TX reservoir, inrush ~75 mA through U2"
+  }
+ },
+ "D2": {
+  "fp": "Diode_SMD:D_SOD-323",
+  "value": "PESD5V0S1BA",
+  "nets": {
+   "1": "REC",
+   "2": "GND"
+  },
+  "uuid": "5198afb3-b781-55dd-8790-2929d4be3e6c",
+  "fields": {
+   "MPN": "Nexperia PESD5V0S1BA",
+   "Note": "ESD on the wire that leaves the board"
+  }
+ },
+ "D1": {
+  "fp": "Diode_SMD:D_SOD-323",
+  "value": "BAT54WS",
+  "nets": {
+   "1": "REC",
+   "2": "RX"
+  },
+  "uuid": "be582b9a-fa13-513f-bdde-b567dd6de86d",
+  "fields": {
+   "MPN": "BAT54WS (alt: 1N5819WS)",
+   "Note": "cathode on REC: never loads the line"
+  }
+ },
+ "R1": {
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "value": "10k",
+  "nets": {
+   "1": "+3V3",
+   "2": "RX"
+  },
+  "uuid": "fa24b162-321e-53f7-b5b9-a720de479a08",
+  "fields": {
+   "MPN": "1% 0603"
+  }
+ },
+ "Q1": {
+  "fp": "Package_TO_SOT_SMD:SOT-23",
+  "value": "2N7002",
+  "nets": {
+   "1": "GATE",
+   "2": "GND",
+   "3": "REC"
+  },
+  "uuid": "0931744d-078e-5956-9703-eeeaff1207be",
+  "fields": {
+   "MPN": "2N7002 (alt: BSS138)",
+   "Note": "open-drain injection on REC"
+  }
+ },
+ "R2": {
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "value": "100",
+  "nets": {
+   "1": "GATE",
+   "2": "TX"
+  },
+  "uuid": "0a142f31-ed8c-5743-86c4-91d0cb38307d",
+  "fields": {
+   "MPN": "1% 0603"
+  }
+ },
+ "R3": {
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "value": "10k",
+  "nets": {
+   "1": "GATE",
+   "2": "GND"
+  },
+  "uuid": "99a044dd-b645-5804-817c-5d4c3a215d6b",
+  "fields": {
+   "MPN": "1% 0603",
+   "Note": "Q1 off while the ESP boots"
+  }
+ },
+ "U1": {
+  "fp": "rec-tap-carrier:ESP32-C3_SuperMini_Socket",
+  "value": "ESP32-C3_SuperMini",
+  "nets": {
+   "1": "+5V_SW",
+   "2": "GND",
+   "3": "+3V3",
+   "4": "RX",
+   "9": "TX"
+  },
+  "uuid": "e49cdf94-91ef-571f-a1be-21d59c9da1e2",
+  "fields": {
+   "MPN": "ESP32-C3 SuperMini + 2x PinSocket 1x08 2.54 mm",
+   "Note": "GPIO4 = remote_receiver, GPIO5 = remote_transmitter"
+  }
+ },
+ "TP1": {
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "value": "REC",
+  "nets": {
+   "1": "REC"
+  },
+  "uuid": "29c11c70-7608-55ca-a66c-d6503b2b83d8",
+  "fields": {}
+ },
+ "H1": {
+  "fp": "MountingHole:MountingHole_2.2mm_M2",
+  "value": "M2",
+  "nets": {},
+  "uuid": "55755ea1-4220-5221-9de7-ccc1646036e5",
+  "fields": {}
+ },
+ "H2": {
+  "fp": "MountingHole:MountingHole_2.2mm_M2",
+  "value": "M2",
+  "nets": {},
+  "uuid": "80a5cf4f-aa82-56db-9cb6-2768aed33de2",
+  "fields": {}
+ }
+}

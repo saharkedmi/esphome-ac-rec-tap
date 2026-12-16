@@ -46,6 +46,7 @@ flowchart LR
 |---|---|
 | [`docs/build-guide.md`](docs/build-guide.md) | **Start here.** Every step from opening the unit to HA, with the checks in between |
 | [`docs/hardware.md`](docs/hardware.md) | Schematic, BOM, why each part is there, power and boot pitfalls, Wi-Fi, safety |
+| [`hardware/`](hardware) | **Plug-in PCB** for the ESP32-C3 SuperMini: KiCad project, Gerbers, BOM, 3D STEP model |
 | [`docs/protocol.md`](docs/protocol.md) | Timing, byte map, **captured real frames**, how the fields were decoded |
 | [`docs/troubleshooting.md`](docs/troubleshooting.md) | Every failure from the first build, with its cause and fix |
 | [`esphome/ac-sniffer.yaml`](esphome/ac-sniffer.yaml) | Step 1 firmware: record the remote, with a live REC-line debug sensor |
@@ -53,6 +54,15 @@ flowchart LR
 | [`esphome/components/electra_ac`](esphome/components/electra_ac) | The ESPHome external component (C++) |
 | [`tools/electra_frame.py`](tools/electra_frame.py) | Decode raw logs and hex frames, build frames and `transmit_raw` timings |
 | [`homeassistant/examples.yaml`](homeassistant/examples.yaml) | Thermostat card and example automations |
+
+## Optional: the carrier PCB
+
+Instead of hand-wiring the tap, you can order a 19 × 34 mm carrier that the SuperMini plugs into. It holds the RX/TX
+parts, a power-good soft start that replaces the EN capacitor the SuperMini can't take, a bulk
+capacitor, ESD protection and a JST connector to the AC. See [`hardware/`](hardware/README.md).
+It is designed and checked in KiCad (ERC/DRC clean) but **not built yet**.
+
+<p align="center"><img src="hardware/docs/img/hw/pcb-iso-bare.png" width="45%" alt="REC-tap carrier PCB"> <img src="hardware/docs/img/hw/pcb-iso.png" width="45%" alt="With the SuperMini plugged in"></p>
 
 ## Quick start
 

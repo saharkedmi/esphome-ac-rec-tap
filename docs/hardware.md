@@ -2,6 +2,10 @@
 
 ![wiring](img/wiring.svg)
 
+> [!TIP]
+> The same circuit, plus a power-good soft start, bulk capacitor and ESD clamp, is available as a
+> plug-in PCB for the ESP32-C3 SuperMini: see [`hardware/`](../hardware/README.md).
+
 ## Why the REC line
 
 Many split ACs, especially older units and OEM boards made in China, have **no service, UART, CN-WIFI or "smart kit" connector**. There's no

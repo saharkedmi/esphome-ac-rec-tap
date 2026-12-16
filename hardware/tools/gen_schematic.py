@@ -151,51 +151,59 @@ PARTS = [
     # --- power entry and clean power-up
     ("J1", "Connector_Generic:Conn_01x03", "AC CN1 tap", "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical", 30.48, 60.96, 180,
      {"1": "+5V_IN", "2": "REC", "3": "GND"}, {"MPN": "JST B3B-XH-A", "Note": "1=+5V 2=REC 3=GND"}),
-    ("C2", "Device:C", "10u", "Capacitor_SMD:C_0805_2012Metric", 55.88, 60.96, 0, {"1": "+5V_IN", "2": "GND"}, {"MPN": "X5R 10V 0805"}),
-    ("C5", "Device:C", "100n", "Capacitor_SMD:C_0603_1608Metric", 68.58, 60.96, 0, {"1": "+5V_IN", "2": "GND"}, {"MPN": "X7R 16V 0603"}),
+    ("C2", "Device:C", "10u", "Capacitor_SMD:C_0805_2012Metric", 50.8, 60.96, 0, {"1": "+5V_IN", "2": "GND"}, {"MPN": "X5R 10V 0805"}),
+    ("C5", "Device:C", "100n", "Capacitor_SMD:C_0603_1608Metric", 63.5, 60.96, 0, {"1": "+5V_IN", "2": "GND"}, {"MPN": "X7R 16V 0603"}),
     ("U3", "Power_Supervisor:LM809", "LM809M3-4.38", "Package_TO_SOT_SMD:SOT-23", 83.82, 60.96, 0,
      {"1": "GND", "2": "PWR_EN", "3": "+5V_IN"}, {"MPN": "LM809M3X-4.38/NOPB (alt: MAX809MEUR)",
                                                   "Note": "push-pull active-low RESET, 4.38 V, 240 ms"}),
-    ("U2", "rec-tap-carrier:TPS22918DBV", "TPS22918DBV", "Package_TO_SOT_SMD:SOT-23-6", 114.3, 60.96, 0,
+    ("U2", "rec-tap-carrier:TPS22918DBV", "TPS22918DBV", "Package_TO_SOT_SMD:SOT-23-6", 132.08, 60.96, 0,
      {"1": "+5V_IN", "2": "GND", "3": "PWR_EN", "4": "CT", "6": "+5V_SW"}, {"MPN": "TPS22918DBVR"}),
-    ("C4", "Device:C", "2n2", "Capacitor_SMD:C_0603_1608Metric", 99.06, 76.2, 0, {"1": "CT", "2": "GND"},
+    ("C4", "Device:C", "2n2", "Capacitor_SMD:C_0603_1608Metric", 116.84, 83.82, 0, {"1": "CT", "2": "GND"},
      {"MPN": "X7R 25V 0603", "Note": "CT: ~5.4 ms rise at 5 V (TI table 2)"}),
-    ("C1", "Device:C_Polarized", "100u", "Capacitor_SMD:CP_Elec_6.3x5.4", 139.7, 60.96, 0, {"1": "+5V_SW", "2": "GND"},
+    ("C1", "Device:C_Polarized", "100u", "Capacitor_SMD:CP_Elec_6.3x5.4", 165.1, 60.96, 0, {"1": "+5V_SW", "2": "GND"},
      {"MPN": "100uF 10V 6.3x5.4 SMD electrolytic", "Note": "Wi-Fi TX reservoir, inrush ~75 mA through U2"}),
     # --- REC interface
-    ("D2", "Device:D_TVS", "PESD5V0S1BA", "Diode_SMD:D_SOD-323", 30.48, 109.22, 90, {"1": "REC", "2": "GND"},
+    ("D2", "Device:D_TVS", "PESD5V0S1BA", "Diode_SMD:D_SOD-323", 30.48, 111.76, 90, {"1": "REC", "2": "GND"},
      {"MPN": "Nexperia PESD5V0S1BA", "Note": "ESD on the wire that leaves the board"}),
-    ("D1", "Device:D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323", 60.96, 101.6, 180, {"1": "REC", "2": "RX"},
+    ("D1", "Device:D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323", 63.5, 104.14, 180, {"1": "REC", "2": "RX"},
      {"MPN": "BAT54WS (alt: 1N5819WS)", "Note": "cathode on REC: never loads the line"}),
-    ("R1", "Device:R", "10k", "Resistor_SMD:R_0603_1608Metric", 76.2, 91.44, 0, {"1": "+3V3", "2": "RX"}, {"MPN": "1% 0603"}),
-    ("Q1", "Transistor_FET:2N7002", "2N7002", "Package_TO_SOT_SMD:SOT-23", 55.88, 124.46, 0,
+    ("R1", "Device:R", "10k", "Resistor_SMD:R_0603_1608Metric", 83.82, 99.06, 0, {"1": "+3V3", "2": "RX"}, {"MPN": "1% 0603"}),
+    ("Q1", "Transistor_FET:2N7002", "2N7002", "Package_TO_SOT_SMD:SOT-23", 58.42, 129.54, 0,
      {"1": "GATE", "2": "GND", "3": "REC"}, {"MPN": "2N7002 (alt: BSS138)", "Note": "open-drain injection on REC"}),
-    ("R2", "Device:R", "100", "Resistor_SMD:R_0603_1608Metric", 76.2, 124.46, 90, {"1": "GATE", "2": "TX"}, {"MPN": "1% 0603"}),
-    ("R3", "Device:R", "10k", "Resistor_SMD:R_0603_1608Metric", 45.72, 132.08, 0, {"1": "GATE", "2": "GND"},
+    ("R2", "Device:R", "100", "Resistor_SMD:R_0603_1608Metric", 91.44, 129.54, 90, {"1": "GATE", "2": "TX"}, {"MPN": "1% 0603"}),
+    ("R3", "Device:R", "10k", "Resistor_SMD:R_0603_1608Metric", 43.18, 139.7, 0, {"1": "GATE", "2": "GND"},
      {"MPN": "1% 0603", "Note": "Q1 off while the ESP boots"}),
     # --- MCU
-    ("U1", "rec-tap-carrier:ESP32-C3_SuperMini", "ESP32-C3_SuperMini", "rec-tap-carrier:ESP32-C3_SuperMini_Socket", 160.02, 111.76, 0,
+    ("U1", "rec-tap-carrier:ESP32-C3_SuperMini", "ESP32-C3_SuperMini", "rec-tap-carrier:ESP32-C3_SuperMini_Socket", 190.5, 116.84, 0,
      {"1": "+5V_SW", "2": "GND", "3": "+3V3", "4": "RX", "9": "TX"},
      {"MPN": "ESP32-C3 SuperMini + 2x PinSocket 1x08 2.54 mm", "Note": "GPIO4 = remote_receiver, GPIO5 = remote_transmitter"}),
     # --- test points and holes
-    ("TP1", "Connector:TestPoint", "REC", "TestPoint:TestPoint_Pad_D1.0mm", 215.9, 68.58, 0, {"1": "REC"}, {}),
-    ("H1", "Mechanical:MountingHole", "M2", "MountingHole:MountingHole_2.2mm_M2", 210.82, 88.9, 0, {}, {}),
-    ("H2", "Mechanical:MountingHole", "M2", "MountingHole:MountingHole_2.2mm_M2", 226.06, 88.9, 0, {}, {}),
+    ("TP1", "Connector:TestPoint", "REC", "TestPoint:TestPoint_Pad_D1.0mm", 243.84, 71.12, 0, {"1": "REC"}, {}),
+    ("H1", "Mechanical:MountingHole", "M2", "MountingHole:MountingHole_2.2mm_M2", 236.22, 91.44, 0, {}, {}),
+    ("H2", "Mechanical:MountingHole", "M2", "MountingHole:MountingHole_2.2mm_M2", 251.46, 91.44, 0, {}, {}),
     # --- ERC power flags
     ("#FLG01", "power:PWR_FLAG", "PWR_FLAG", "", 25.4, 40.64, 0, {"1": "+5V_IN"}, {}),
     ("#FLG02", "power:PWR_FLAG", "PWR_FLAG", "", 38.1, 40.64, 0, {"1": "GND"}, {}),
 ]
 
+FIELDS = {  # ref: (ref dx, dy, value dx, dy, justify) relative to the symbol
+    "U1": (0, -20.32, 0, 20.32, None),
+    "U2": (0, -8.89, 0, -6.35, None),
+    "U3": (6.35, -5.08, 6.35, 5.08, "left"),
+    "Q1": (5.08, -1.27, 5.08, 1.27, "left"),
+    "TP1": (2.54, -1.27, 2.54, 1.27, "left"),
+    "D2": (-6.35, -1.27, -10.16, 1.27, None),
+}
 NC_PINS = {"U1", "U2"}  # U2 pin 5 (QOD) left open = quick discharge disabled (datasheet option 3)
 
 NOTES = [
     (20.32, 25.4, "Power entry: J1 is wired to the AC's CN1 (take +5V on the connector side of the receiver's 100R filter).\n"
                   "U3 keeps U2 off until +5V_IN > 4.38 V for 240 ms, then U2 ramps +5V_SW in ~5 ms.\n"
                   "This replaces the EN capacitor, which the SuperMini does not break out."),
-    (20.32, 88.9, "REC interface. Idle: TX low, Q1 off, D1 reverse-biased -> the AC cannot see the carrier board.\n"
-                  "RX: REC low pulls GPIO4 to ~0.25 V through D1; REC high leaves GPIO4 at 3V3 via R1.\n"
+    (20.32, 160.02, "REC interface. Idle: TX low, Q1 off, D1 reverse-biased -> the AC cannot see the carrier board.\n"
+                  "RX: REC low pulls GPIO4 to ~0.35 V through D1; REC high leaves GPIO4 at 3V3 via R1.\n"
                   "TX: GPIO5 high turns Q1 on and pulls REC low (baseband, no carrier)."),
-    (195.58, 55.88, "Test point (bottom side) / mounting.\n+5V, GND and 3V3 can be probed on the socket solder joints."),
+    (226.06, 55.88, "TP1 (bottom side), M2 holes.\n+5V, GND, 3V3: probe the\nsocket solder joints."),
 ]
 
 
@@ -225,9 +233,21 @@ def build() -> None:
     items: list[str] = []
     for ref, lid, value, fp, x, y, rot, nets, extra in PARTS:
         su = uid("sym/" + ref)
+        import math as _m
+        _pins = pinmaps[lid]
+        _rot = [(px * _m.cos(_m.radians(rot)) - py * _m.sin(_m.radians(rot)), px * _m.sin(_m.radians(rot)) + py * _m.cos(_m.radians(rot))) for px, py, _, _ in _pins.values()]
+        if ref in FIELDS:
+            rdx, rdy, vdx, vdy, jst = FIELDS[ref]
+        elif len(_pins) == 2 and abs(_rot[0][0] - _rot[1][0]) < 0.1:      # vertical 2-pin part
+            rdx, rdy, vdx, vdy, jst = 3.81, -1.27, 3.81, 1.27, "left"
+        elif len(_pins) == 2:                                               # horizontal 2-pin part
+            rdx, rdy, vdx, vdy, jst = 0, -3.18, 0, 3.18, None
+        else:
+            rdx, rdy, vdx, vdy, jst = 0, -6.35, 0, 6.35, None
+        _j = f" (justify {jst})" if jst else ""
         props = [
-            f'(property "Reference" "{ref}" (at {x} {y - 6.35} 0) (effects (font (size 1.27 1.27))))',
-            f'(property "Value" "{value}" (at {x} {y + 6.35} 0) (effects (font (size 1.27 1.27))))',
+            f'(property "Reference" "{ref}" (at {x + rdx} {y + rdy} {rot % 180}) (effects (font (size 1.27 1.27)){_j}))',
+            f'(property "Value" "{value}" (at {x + vdx} {y + vdy} {rot % 180}) (effects (font (size 1.27 1.27)){_j}))',
             f'(property "Footprint" "{fp}" (at {x} {y} 0) (effects (font (size 1.27 1.27)) (hide yes)))',
             f'(property "Datasheet" "" (at {x} {y} 0) (effects (font (size 1.27 1.27)) (hide yes)))',
         ]

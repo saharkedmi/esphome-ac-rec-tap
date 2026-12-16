@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\sahar\\Claude\\esphome-ac-rec-tap\\hardware\\kicad\\rec-tap-carrier.kicad_sch")
-		(date "2026-12-16T11:14:20")
+		(date "2026-12-16T11:19:21")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")

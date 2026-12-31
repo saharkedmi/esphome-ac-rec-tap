@@ -1,5 +1,13 @@
 # ESPHome AC control without a connector: tapping the REC line
 
+> [!WARNING]
+> **This is the old prototype. The current project is
+> [ac-rec-tap-board](https://github.com/saharkedmi/ac-rec-tap-board)**: a finished single board, with its firmware,
+> installation guide and the `electra_ac` component. New work happens only there. This repository stays online for
+> reference, and so that existing configs that load the component from here keep working.
+>
+> **זה האבטיפוס הישן. הפרויקט המעודכן: [ac-rec-tap-board](https://github.com/saharkedmi/ac-rec-tap-board).**
+
 **Make an IR-controlled split AC smart when it has no Wi-Fi, UART or "smart kit" connector.** An
 ESP32 is wired onto the indoor unit's **demodulated IR receiver line (REC)**. It **reads every press of
 the original remote** and **injects complete commands** on the same wire. There is no IR LED, no line of
